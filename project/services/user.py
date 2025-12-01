@@ -1,10 +1,12 @@
 from infra.db import db
 from views.request_schema import LoginUserReq, RegisterUserReq
-from views.response_schema import LoginUserRes, RegisterUserRes
+from views.response_schema import LoginUserRes, GeneralRes
 from models import User
 from fastapi import HTTPException, status
 from typing import Tuple, List
 from core.auth.security import create_access_token
+from typing import Sequence
+from sqlalchemy import Row
 import sqlalchemy as sa
 
 class UserService:
@@ -12,11 +14,10 @@ class UserService:
     @staticmethod
     async def login(credentials:LoginUserReq):
         async with db.Session() as session:
-            user = await session.execute(
+            user_row = await session.execute(
                 sa.select(User.id, User.name, User.password).where(User.email == credentials.email)
             )
-            user:List[Tuple[str, str]] = user.all()
-            print(user)
+            user:Sequence[Row[Tuple[int, str, str]]] = user_row.all()
             if not user:
                 raise HTTPException(
                     status_code=status.HTTP_404_NOT_FOUND,
@@ -50,4 +51,4 @@ class UserService:
             session.add(user)
             await session.commit()
 
-            return RegisterUserRes(id=details.id)
+            return GeneralRes(message="User created successfully")
