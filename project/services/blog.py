@@ -66,6 +66,9 @@ class BlogService:
                 if not blog_:
                     raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail={'message':'Blog not found'})
                 
+                if blog_.author is not user_id:
+                    raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail={'message':'Insufficent permission'})
+
                 blog_.name = blog.name
                 blog_.short_desc = blog.short_desc
                 blog_.description = blog.description
@@ -87,6 +90,9 @@ class BlogService:
                 if not blog:
                     raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail={'message':'Blog not found'})
                 
+                if blog.author is not user_id:
+                    raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail={'message':'Insufficent permission'})
+
                 await session.delete(blog)
                 await session.commit()
 
