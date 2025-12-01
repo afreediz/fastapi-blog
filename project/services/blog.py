@@ -6,7 +6,7 @@ from models import Blog
 import sqlalchemy as sa
 
 import logging
-logger = logging.getLogger(__name__)
+logger = logging.getLogger("app")
 
 class BlogService:
 
@@ -20,7 +20,7 @@ class BlogService:
             return BlogsRes(blogs=blogs)
         
         except Exception as e:
-            logging.info(e)
+            logger.info(e)
             raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail={'message':'Iteral server error'})
 
     @staticmethod
@@ -35,7 +35,7 @@ class BlogService:
                 return blog
 
         except Exception as e:
-            logging.info(e)
+            logger.info(e)
             raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail={'message':'Iteral server error'})
 
     @staticmethod
@@ -52,7 +52,7 @@ class BlogService:
                 await session.commit()
 
         except Exception as e:
-            logging.info(e)
+            logger.info(e)
             raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail={'message':'Iteral server error'})
 
     @staticmethod
@@ -73,7 +73,7 @@ class BlogService:
                 await session.commit()
                 
         except Exception as e:
-            logging.info(e)
+            logger.info(e)
             raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail={'message':'Iteral server error'})
         
     @staticmethod
@@ -91,5 +91,5 @@ class BlogService:
                 await session.commit()
 
         except Exception as e:
-            logging.info(e)
+            logger.info(e)
             raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail={'message':'Iteral server error'})
