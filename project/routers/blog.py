@@ -23,7 +23,7 @@ async def create_blog(
     user:User = Depends(authenticate)
 ):
     res = await BlogService.create_blog(blog, user_id=user.id)
-    return res
+    return GeneralRes(message='Blog created successfully')
 
 @blog_router.put('/{blog_id}', status_code=status.HTTP_200_OK, response_model=GeneralRes)
 async def update_blog(

@@ -13,4 +13,7 @@ class Blog(Model):
         sa.ForeignKey("users.id")
     )
     created_ts: so.Mapped[datetime] = so.mapped_column(server_default=sa.func.now())
-    modified_ts: so.Mapped[datetime] = so.mapped_column(server_onupdate=sa.func.now())
+    modified_ts: so.Mapped[datetime] = so.mapped_column(
+        server_default=sa.func.now(),
+        server_onupdate=sa.func.now(),
+    )
