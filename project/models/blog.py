@@ -10,7 +10,7 @@ class Blog(Model):
     short_desc: so.Mapped[str] = so.mapped_column(sa.String(100))
     description: so.Mapped[str] = so.mapped_column(sa.Text)
     author: so.Mapped[int] = so.mapped_column(
-        sa.ForeignKey("users.id")
+        sa.ForeignKey("users.id", ondelete="CASCADE")
     )
     created_ts: so.Mapped[datetime] = so.mapped_column(server_default=sa.func.now())
     modified_ts: so.Mapped[datetime] = so.mapped_column(

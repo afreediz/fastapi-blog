@@ -18,10 +18,15 @@ async def register(details: RegisterUserReq):
     return res
 
 @user_router.get('/profile', status_code=status.HTTP_200_OK, response_model=ProfileRes)
-async def test_auth(
+async def profile(
     user:User = Depends(authenticate)
 ):
     return ProfileRes(
         name=user.name,
         email=user.email
     )
+
+@user_router.delete('/me', status_code=status.HTTP_200_OK, response_model=GeneralRes)
+async def delete_account(user:User = Depends(authenticate)):
+    await UserService.delete_account(user.id)
+    return GeneralRes(message="successfully deleted account")
