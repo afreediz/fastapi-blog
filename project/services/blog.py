@@ -18,7 +18,9 @@ class BlogService:
                 
             blogs = [BlogSchema(id=blog[0], name=blog[1], short_desc=blog[2]) for blog in blogs]
             return BlogsRes(blogs=blogs)
-        
+
+        except HTTPException:
+            raise
         except Exception as e:
             logger.info(e)
             raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail={'message':'Iteral server error'})
@@ -34,6 +36,8 @@ class BlogService:
                 
                 return blog
 
+        except HTTPException:
+            raise
         except Exception as e:
             logger.info(e)
             raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail={'message':'Iteral server error'})
@@ -51,6 +55,8 @@ class BlogService:
                 session.add(blog_)
                 await session.commit()
 
+        except HTTPException:
+            raise
         except Exception as e:
             logger.info(e)
             raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail={'message':'Iteral server error'})
@@ -75,6 +81,8 @@ class BlogService:
 
                 await session.commit()
                 
+        except HTTPException:
+            raise
         except Exception as e:
             logger.info(e)
             raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail={'message':'Iteral server error'})
@@ -96,6 +104,8 @@ class BlogService:
                 await session.delete(blog)
                 await session.commit()
 
+        except HTTPException:
+            raise
         except Exception as e:
             logger.info(e)
             raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail={'message':'Iteral server error'})

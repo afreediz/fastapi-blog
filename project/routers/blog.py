@@ -32,7 +32,7 @@ async def update_blog(
     user:User = Depends(authenticate)
 ):
     await BlogService.update_blog(blog_id, user.id, blog)
-    return GeneralRes(message="Deleted successfully")
+    return GeneralRes(message="Updated successfully")
 
 
 @blog_router.delete('/{blog_id}', status_code=status.HTTP_200_OK, response_model=GeneralRes)
