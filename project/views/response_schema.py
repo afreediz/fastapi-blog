@@ -8,7 +8,12 @@ class LoginUserRes(BaseModel):
     name: str
     access_token: str
 
+class ProfileRes(BaseModel):
+    name: str
+    email: str
+
 class Blog(BaseModel):
+    id: int
     name: str
     short_desc: str
 

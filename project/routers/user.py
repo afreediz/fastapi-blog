@@ -1,6 +1,6 @@
 from fastapi import APIRouter, Depends, status
 from views.request_schema import LoginUserReq, RegisterUserReq
-from views.response_schema import LoginUserRes, GeneralRes
+from views.response_schema import LoginUserRes, ProfileRes, GeneralRes
 from services.user import UserService
 from core.auth.middlewares import authenticate
 from models import User
@@ -17,8 +17,11 @@ async def register(details: RegisterUserReq):
     res = await UserService.register(details=details)
     return res
 
-@user_router.get('/check_auth', status_code=status.HTTP_200_OK, response_model=GeneralRes)
+@user_router.get('/profile', status_code=status.HTTP_200_OK, response_model=ProfileRes)
 async def test_auth(
     user:User = Depends(authenticate)
 ):
-    return GeneralRes(message='Authentication successfull')
+    return ProfileRes(
+        name=user.name,
+        email=user.email
+    )
